@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElevenLabs AI Clone</title>
+    <style>
+        :root {
+            --primary-color: #4a90e2;
+            --secondary-color: #f5f5f5;
+            --accent-color: #50e3c2;
+            --text-color: #333;
+            --font-family: 'Arial', sans-serif;
+        }
+        body {
+            margin: 0;
+            font-family: var(--font-family);
+            background: linear-gradient(to right, var(--secondary-color), #fff);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            transition: background 0.5s;
+        }
+        h1 {
+            color: var(--primary-color);
+            margin: 0;
+            font-size: 2.5em;
+            text-align: center;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            width: 90%;
+            max-width: 600px;
+            transition: transform 0.3s;
+        }
+        .container:hover {
+            transform: translateY(-5px);
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 10px;
+            cursor: pointer;
+            font-size: 1.2em;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: var(--accent-color);
+        }
+        footer {
+            margin-top: 20px;
+            font-size: 0.8em;
+            color: var(--text-color);
+        }
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2em;
+            }
+            button {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to AI Clone</h1>
+        <input type="text" id="userInput" placeholder="Type your input here..." />
+        <button id="submitButton">Submit</button>
+        <div id="output" style="margin-top: 20px; color: var(--text-color);"></div>
+    </div>
+    <footer>
+        <p>&copy; 2023 AI Clone. All rights reserved. This application is totally free and unrestricted!</p>
+    </footer>
+    <script>
+        document.getElementById('submitButton').onclick = function() {
+            const input = document.getElementById('userInput').value;
+            // Clear the output first
+            document.getElementById('output').textContent = '';
+            if (input) {
+                document.getElementById('output').textContent = 'You typed: ' + input;
+                // Simulate AI response after a brief wait for realism
+                setTimeout(() => {
+                    const aiResponse = simulateAIResponse(input);
+                    document.getElementById('output').textContent += '\nAI says: ' + aiResponse;
+                }, 500);
+            } else {
+                document.getElementById('output').textContent = 'Please enter some text.';
+            }
+        };
+        function simulateAIResponse(input) {
+            return 'This is a simulated response to your input: "' + input + '."';
+        }
+    </script>
+</body>
+</html>
